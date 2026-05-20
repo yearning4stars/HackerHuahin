@@ -1686,20 +1686,11 @@ const handleHomeGo = () => {
   showWarn(homeWarn, '');
   const u = findUserByName(name);
   if (u) {
-    if (u.pin) {
-      openPinModal(u, async () => {
-        currentUserId = u.id;
-        setRememberedId(u.id);
-        homeName.value = '';
-        setScreen('home');
-      });
-    } else {
-      currentUserId = u.id;
-      setRememberedId(u.id);
-      homeName.value = '';
-      setScreen('home');
-    }
-  } else {
+  currentUserId = u.id;
+  setRememberedId(u.id);
+  homeName.value = '';
+  setScreen('home');
+}} else {
     if (isRandomized()) { showWarn(homeWarn, TEXT.errCannotRegisterAfter, true); return; }
     if (isRegistrationLocked()) { showWarn(homeWarn, TEXT.errRegistrationLocked, true); return; }
     $('reg-name').value = name;
