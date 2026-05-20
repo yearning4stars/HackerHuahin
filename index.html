@@ -1690,7 +1690,7 @@ const handleHomeGo = () => {
   setRememberedId(u.id);
   homeName.value = '';
   setScreen('home');
-}} else {
+} else {
     if (isRandomized()) { showWarn(homeWarn, TEXT.errCannotRegisterAfter, true); return; }
     if (isRegistrationLocked()) { showWarn(homeWarn, TEXT.errRegistrationLocked, true); return; }
     $('reg-name').value = name;
